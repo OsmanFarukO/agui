@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { CopilotKit } from "@copilotkit/react-core"; 
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,7 +28,9 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <CopilotKit runtimeUrl="/api/copilotkit" agent="my_agent">
+          {children}
+        </CopilotKit>
       </body>
     </html>
   );
